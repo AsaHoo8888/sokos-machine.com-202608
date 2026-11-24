@@ -4,6 +4,7 @@ import { access } from "node:fs/promises";
 import path from "node:path";
 import type { FieldHook, PayloadRequest } from "payload";
 import { Products, productCategoryOptions, productFamilyOptions, preserveParameterTable, validateParameters } from "./Products.ts";
+import { parseParameterPaste, pasteParameterCells } from "../lib/parameter-table.ts";
 import { productSeed } from "../lib/product-seed.ts";
 
 test("anonymous visitors only read published products; writes require authentication", async () => {
@@ -47,4 +48,15 @@ test("partial updates preserve nested parameter arrays instead of Payload's fall
   assert.equal(validateParameters(await preserveParameterTable(args)), true);
   assert.deepEqual(await preserveParameterTable({ ...args, siblingData: { parameters: fallback } }), fallback);
   assert.notEqual(validateParameters(fallback), true);
+});
+
+
+test("Excel paste preserves quoted cells, expands the table and keeps other values", () => {
+  const cells = parseParameterPaste('Model\tA\tB\r\nCapacity\t"100\nBPH"\t"A ""quote"""\r\n');
+  assert.deepEqual(cells, [["Model", "A", "B"], ["Capacity", "100\nBPH", 'A "quote"']]);
+  const original = [["keep", "value"], ["existing", "data"]];
+  const result = pasteParameterCells(original, cells, 1, 1);
+  assert.deepEqual(result, [["keep", "value", "", ""], ["existing", "Model", "A", "B"], ["", "Capacity", "100\nBPH", 'A "quote"']]);
+  assert.deepEqual(original, [["keep", "value"], ["existing", "data"]]);
+  assert.equal(validateParameters(result), true);
 });

@@ -1,0 +1,11 @@
+.parameter-table { margin-bottom: 24px; }
+.parameter-table p { color: var(--theme-elevation-600); margin: 8px 0; }
+.parameter-table__scroll { overflow-x: auto; }
+.parameter-table table { border-collapse: collapse; width: 100%; }
+.parameter-table th, .parameter-table td { border: 1px solid var(--theme-elevation-200); padding: 6px; }
+.parameter-table th { white-space: nowrap; font-weight: normal; }
+.parameter-table textarea { display: block; min-width: 160px; width: 100%; resize: vertical; border: 1px solid var(--theme-elevation-200); border-radius: 3px; padding: 8px; background: var(--theme-input-bg); color: var(--theme-text); font: inherit; }
+.parameter-table textarea:focus { outline: 2px solid var(--theme-elevation-500); outline-offset: -2px; }
+.parameter-table button { cursor: pointer; border: 1px solid var(--theme-elevation-300); border-radius: 3px; padding: 4px 8px; margin: 3px; background: var(--theme-elevation-100); color: var(--theme-text); font: inherit; }
+.parameter-table button:disabled { cursor: default; opacity: .4; }
+.parameter-table__actions { margin-top: 8px; }

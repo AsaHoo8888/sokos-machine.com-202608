@@ -58,7 +58,7 @@ export const Products: CollectionConfig = {
     { name: "highlights", label: "产品特点", type: "array", fields: [{ name: "text", type: "text", required: true }] },
     { name: "parameters", label: "技术参数", type: "json", required: true, validate: validateParameters,
       hooks: { beforeValidate: [preserveParameterTable] },
-      admin: { description: '二维表格，例如 [["Parameter", "Value"], ["Capacity", "2000 BPH"]]；保留多型号表格的全部列。' } },
+      admin: { components: { Field: "/src/components/admin/ParameterTableField#ParameterTableField" } } },
     { name: "sortOrder", label: "排序", type: "number", defaultValue: 0, required: true },
     { name: "status", type: "select", options: ["draft", "published", "archived"], defaultValue: "draft", required: true },
     { name: "seoTitle", type: "text" },
