@@ -1,6 +1,6 @@
 # Sokos inquiry tracking
 
-Prepared on 2026-11-26. Production migration applied after a verified backup; application rollout is in progress. GTM publication and platform receipt remain unverified.
+Prepared on 2026-11-26. Production migration applied after a verified backup; application revision `4231f90e42a4d6239971963f733a3aef5d1d1f4c` deployed and verified. GTM publication and GA4 lead receipt remain unverified.
 
 ## Website behavior
 
@@ -33,3 +33,9 @@ All inquiry input, textarea and select controls have IDs prefixed with the form 
 All inquiry forms now include name, email, and phone. Product phone fields are optional telephone inputs with autocomplete and IDs `<form-id>-phone`; existing contact/footer requirements remain in place. The existing API and CMS phone field persist submitted values.
 
 The existing GTM chat widget injects form `xhl_chat_form` after hydration. Its visible name/email/phone inputs retain vendor names `a1009`/`a10010`/`a10012` and receive IDs `xhl_chat_form-name`/`xhl_chat_form-email`/`xhl_chat_form-phone` when mounted. This adapter reads no submitted values and does not claim to track chat submission success.
+
+## Production verification — 2026-11-26
+
+Coolify deployments 20 (`e16a004`) and 21 (`4231f90`) finished successfully. HTTP inspection covered 79 pages and 116 rendered first-party form instances: all have name/email/phone and field IDs, with no duplicate page IDs. Final browser verification confirmed the contact form and delayed GTM chat widget IDs, UTM persistence across a client-side navigation and subsequent full navigation, GTM-KBTG6364 runtime loading, and no lead event on ordinary navigation. Invalid API input returned 400. Database retained 7 inquiries and 38 products, and the final image contains the applied attribution migration.
+
+No successful production test inquiry was submitted and no test notification was sent. Saved-source persistence and the success-event path have local test coverage but were not tested by creating a production lead. The published GTM script did not contain the literal custom event `form_submit_success`; verify/configure that trigger and GA4 `generate_lead` tag in the authenticated GTM workspace, then use Preview and DebugView before claiming platform receipt. Browser loading of a GA4 script does not verify lead conversion mapping or attribution.

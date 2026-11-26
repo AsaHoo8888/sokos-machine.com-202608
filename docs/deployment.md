@@ -230,4 +230,16 @@ Preflight verified application `dv1hfz5zs6ptgojvc8ho1z0e-20261124T144800`, image
 
 Backup: `/data/backups/sokos-machine/pre-tracking-20261126T135237Z.dump` (101 KiB); SHA-256 `401ee250f115a41b1ea90573f10355776cf853552dbbbb150992fa41e1a6b792`. Archive listing validated; no restore rehearsal. Migration `20261126_080000_inquiry_attribution` applied successfully before the new application rollout. It adds a nullable JSONB column without changing existing records.
 
-Local validation: inquiry tests 5 passed, product tests 5 passed, TypeScript and focused ESLint passed, final production build passed. All 9 inquiry form templates contain name/email/phone and matching field IDs. Application rollout verification will be recorded after deployment. GTM container configuration and platform receipt are outside this deployment verification.
+Local validation: inquiry tests 5 passed, product tests 5 passed, TypeScript and focused ESLint passed, final production build passed. All 9 inquiry form templates contain name/email/phone and matching field IDs. Application rollout verification is recorded below. GTM container configuration and platform receipt are outside this deployment verification.
+
+### Verified rollout result
+
+- Feature commit `e16a00497e8191bbe023e65935e22c18d8deeffc`: deployment 20 finished at 2026-11-26 14:24:34 UTC.
+- Final code commit `4231f90e42a4d6239971963f733a3aef5d1d1f4c`: deployment 21 finished at 2026-11-26 14:30:19 UTC (22:30:19 Asia/Shanghai). It also supplies IDs for the existing GTM chat widget without changing its vendor field names or submission logic.
+- Discovered running container: `dv1hfz5zs6ptgojvc8ho1z0e-20261126T142810`; image revision matches the final code commit. Discover it again before future operations.
+- New-image migration status: all seven migrations applied; post-rollout database counts remained 7 inquiries and 38 products. No production test lead or notification was created.
+- HTTP inspection: 79 pages, 116 first-party form instances; name/email/phone fields present and IDs unique on each page. Browser checks: final contact IDs and dynamically injected chat IDs correct; GTM loaded; UTM preserved after client-side and full navigation; ordinary navigation emitted no lead. Invalid API input returned 400.
+- GTM Preview, GA4 lead receipt, and Ads attribution remain unverified; see `docs/gtm-form-tracking.md`.
+- Rollback: redeploy prior application revision `2065f08d691e105ab932a7d75b27026f85443fe1` while retaining the nullable attribution column. Do not run the destructive down migration merely to roll back application code. Restore a database backup only if recovery requires it and after preserving newer inquiries.
+
+This documentation-only follow-up uses `[skip ci]`; the running image is the verified final code revision above. Coolify's installed GitHub webhook handler was checked to honor this marker for a push whose commits all contain it. Existing unrelated local setup/type-comment changes were excluded from these commits.
