@@ -31,3 +31,5 @@ References: [Google data layer](https://developers.google.com/tag-platform/tag-m
 All inquiry input, textarea and select controls have IDs prefixed with the form ID (for example `footer-email`, `contact-page-email`, `water-product-detail-email`). Contact labels match the new IDs. The phone widget uses `contact-page-phone`, `contact-page-phone-country`, and the submitted hidden value `contact-page-phone-value`. The honeypot uses `<form-id>-website`. Field IDs identify controls only; submitted personal values are not sent to GA4/dataLayer.
 
 All inquiry forms now include name, email, and phone. Product phone fields are optional telephone inputs with autocomplete and IDs `<form-id>-phone`; existing contact/footer requirements remain in place. The existing API and CMS phone field persist submitted values.
+
+The existing GTM chat widget injects form `xhl_chat_form` after hydration. Its visible name/email/phone inputs retain vendor names `a1009`/`a10010`/`a10012` and receive IDs `xhl_chat_form-name`/`xhl_chat_form-email`/`xhl_chat_form-phone` when mounted. This adapter reads no submitted values and does not claim to track chat submission success.
