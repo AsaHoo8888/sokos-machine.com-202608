@@ -1,3 +1,5 @@
+import { parseSource, type InquirySource } from "./inquiry-tracking.ts";
+
 export type InquiryData = {
   name: string;
   email: string;
@@ -9,6 +11,7 @@ export type InquiryData = {
   inquiryType?: string;
   message?: string;
   source: string;
+  attribution?: InquirySource;
 };
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -46,5 +49,10 @@ export function parseInquiry(value: unknown): InquiryData | null {
     if (fieldValue) inquiry[field] = fieldValue;
   }
 
+  if (input.attribution !== undefined) {
+    const attribution = parseSource(input.attribution);
+    if (!attribution) return null;
+    inquiry.attribution = attribution;
+  }
   return inquiry;
 }

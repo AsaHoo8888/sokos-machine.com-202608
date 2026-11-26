@@ -205,12 +205,13 @@ export default async function JuiceFillingProductPage({ params }: ProductPagePro
                   </div>
                 </div>
                 <InquiryForm className="flex flex-col gap-5" source="juice-product-detail">
-                  <input className="border border-[#e2e8f0] p-3" defaultValue={product.model} name="product" readOnly />
-                  <input className="border border-[#e2e8f0] p-3" name="name" placeholder="Name" required type="text" />
-                  <input className="border border-[#e2e8f0] p-3" name="email" placeholder="Business email" required type="email" />
+                  <input className="border border-[#e2e8f0] p-3" defaultValue={product.model} id="juice-product-detail-product" name="product" readOnly />
+                  <input className="border border-[#e2e8f0] p-3" id="juice-product-detail-name" name="name" placeholder="Name" required type="text" />
+                  <input className="border border-[#e2e8f0] p-3" id="juice-product-detail-email" name="email" placeholder="Business email" required type="email" />
+                  <input className="border border-[#e2e8f0] p-3" id="juice-product-detail-phone" name="phone" placeholder="Phone / WhatsApp" type="tel" autoComplete="tel" />
                   <textarea
                     className="min-h-32 border border-[#e2e8f0] p-3"
-                    name="message"
+                    id="juice-product-detail-message" name="message"
                     placeholder="Bottle size, juice type, filling temperature, and target output"
                   />
                   <button className="bg-primary py-5 font-mono text-sm uppercase tracking-[0.2em] text-white">

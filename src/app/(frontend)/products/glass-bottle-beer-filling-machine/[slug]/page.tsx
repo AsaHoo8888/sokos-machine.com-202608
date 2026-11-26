@@ -205,12 +205,13 @@ export default async function GlassBottleBeerProductPage({ params }: ProductPage
                   </div>
                 </div>
                 <InquiryForm className="flex flex-col gap-5" source="beer-product-detail">
-                  <input className="border border-[#e2e8f0] p-3" defaultValue={product.model} name="product" readOnly />
-                  <input className="border border-[#e2e8f0] p-3" name="name" placeholder="Name" required type="text" />
-                  <input className="border border-[#e2e8f0] p-3" name="email" placeholder="Business email" required type="email" />
+                  <input className="border border-[#e2e8f0] p-3" defaultValue={product.model} id="beer-product-detail-product" name="product" readOnly />
+                  <input className="border border-[#e2e8f0] p-3" id="beer-product-detail-name" name="name" placeholder="Name" required type="text" />
+                  <input className="border border-[#e2e8f0] p-3" id="beer-product-detail-email" name="email" placeholder="Business email" required type="email" />
+                  <input className="border border-[#e2e8f0] p-3" id="beer-product-detail-phone" name="phone" placeholder="Phone / WhatsApp" type="tel" autoComplete="tel" />
                   <textarea
                     className="min-h-32 border border-[#e2e8f0] p-3"
-                    name="message"
+                    id="beer-product-detail-message" name="message"
                     placeholder="Bottle size, beer type, cap type, and target output"
                   />
                   <button className="bg-primary py-5 font-mono text-sm uppercase tracking-[0.2em] text-white">

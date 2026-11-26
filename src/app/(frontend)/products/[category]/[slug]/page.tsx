@@ -194,12 +194,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </p>
           </div>
           <InquiryForm className="grid gap-4" source="product-detail">
-            <input className="border border-white/10 bg-white px-4 py-4 text-[#07111f]" defaultValue={product.model} name="product" readOnly />
-            <input className="border border-white/10 bg-white px-4 py-4 text-[#07111f]" name="name" placeholder="Name" required />
-            <input className="border border-white/10 bg-white px-4 py-4 text-[#07111f]" name="email" placeholder="Business email" required type="email" />
+            <input className="border border-white/10 bg-white px-4 py-4 text-[#07111f]" defaultValue={product.model} id="product-detail-product" name="product" readOnly />
+            <input className="border border-white/10 bg-white px-4 py-4 text-[#07111f]" id="product-detail-name" name="name" placeholder="Name" required />
+            <input className="border border-white/10 bg-white px-4 py-4 text-[#07111f]" id="product-detail-email" name="email" placeholder="Business email" required type="email" />
+            <input className="border border-white/10 bg-white px-4 py-4 text-[#07111f]" id="product-detail-phone" name="phone" placeholder="Phone / WhatsApp" type="tel" autoComplete="tel" />
             <textarea
               className="min-h-32 border border-white/10 bg-white px-4 py-4 text-[#07111f]"
-              name="message"
+              id="product-detail-message" name="message"
               placeholder="Bottle size, capacity, product type"
             />
             <button className="bg-[#c8ff2e] py-5 font-mono text-xs uppercase tracking-[0.18em] text-[#07111f]">

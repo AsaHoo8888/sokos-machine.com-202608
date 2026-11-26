@@ -86,14 +86,14 @@ export default function ContactPage() {
             <InquiryForm className="mt-10 flex flex-col gap-7" source="contact-page">
               {inquiryFields.map(({ name, label, autoComplete, required, type }) => (
                 <div className="flex flex-col gap-3 text-sm font-semibold" key={name}>
-                  <label htmlFor={`contact-${name}`}>{label}{required && <span className="text-red-600"> *</span>}</label>
+                  <label htmlFor={`contact-page-${name}`}>{label}{required && <span className="text-red-600"> *</span>}</label>
                   {name === "phone" ? (
                     <ContactPhoneInput />
                   ) : (
                     <input
                       autoComplete={autoComplete}
                       className="min-h-11 w-full min-w-0 rounded-sm border border-slate-300 bg-white px-3 py-2 text-base font-normal text-[#07111f] focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                      id={`contact-${name}`}
+                      id={`contact-page-${name}`}
                       name={name}
                       required={required}
                       type={type}
@@ -101,11 +101,11 @@ export default function ContactPage() {
                   )}
                 </div>
               ))}
-              <label className="flex flex-col gap-3 text-sm font-semibold" htmlFor="contact-message">
+              <label className="flex flex-col gap-3 text-sm font-semibold" htmlFor="contact-page-message">
                 <span>Request<span className="text-red-600"> *</span></span>
                 <textarea
                   className="min-h-32 w-full resize-y rounded-sm border border-slate-300 bg-white px-3 py-2 text-base font-normal text-[#07111f] focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                  id="contact-message"
+                  id="contact-page-message"
                   name="message"
                   required
                 />

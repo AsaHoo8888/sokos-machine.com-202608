@@ -63,7 +63,7 @@ export async function POST(request: Request) {
             replyTo: inquiry.email,
             subject: `New website inquiry: ${inquiry.product || inquiry.name}`,
             text: Object.entries(inquiry)
-              .map(([key, value]) => `${key}: ${value}`)
+              .map(([key, value]) => `${key}: ${typeof value === "object" ? JSON.stringify(value) : value}`)
               .join("\n"),
             to: recipient,
           });
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
       });
     }
 
-    return Response.json({ ok: true }, { status: 201 });
+    return Response.json({ ok: true, saved: true }, { status: 201 });
   } catch {
     return Response.json({ error: "Unable to save inquiry" }, { status: 503 });
   }

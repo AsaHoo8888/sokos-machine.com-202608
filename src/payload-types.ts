@@ -235,6 +235,15 @@ export interface Inquiry {
   inquiryType?: string | null;
   message?: string | null;
   source: string;
+  attribution?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   status: 'new' | 'contacted' | 'closed';
   emailStatus: 'not-configured' | 'sent' | 'failed';
   updatedAt: string;
@@ -481,6 +490,7 @@ export interface InquiriesSelect<T extends boolean = true> {
   inquiryType?: T;
   message?: T;
   source?: T;
+  attribution?: T;
   status?: T;
   emailStatus?: T;
   updatedAt?: T;

@@ -25,6 +25,7 @@ export const Inquiries: CollectionConfig = {
     { name: "inquiryType", type: "text" },
     { name: "message", type: "textarea" },
     { name: "source", type: "text", required: true },
+    { name: "attribution", label: "UTM / Inquiry source", type: "json" },
     {
       name: "status",
       type: "select",

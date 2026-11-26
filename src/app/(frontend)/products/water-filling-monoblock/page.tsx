@@ -158,13 +158,14 @@ export default async function SingleProductPage() {
                   </div>
                 </div>
                 <InquiryForm className="flex flex-col gap-5" source="water-filling-monoblock">
-                  <input name="product" type="hidden" value={product.title} />
+                  <input id="water-filling-monoblock-product" name="product" type="hidden" value={product.title} />
                   <div className="grid grid-cols-2 gap-4">
-                    <input className="border border-[#e2e8f0] p-3" name="name" placeholder="Name" required type="text" />
-                    <input className="border border-[#e2e8f0] p-3" name="company" placeholder="Company" type="text" />
+                    <input className="border border-[#e2e8f0] p-3" id="water-filling-monoblock-name" name="name" placeholder="Name" required type="text" />
+                    <input className="border border-[#e2e8f0] p-3" id="water-filling-monoblock-company" name="company" placeholder="Company" type="text" />
                   </div>
-                  <input className="border border-[#e2e8f0] p-3" name="email" placeholder="Business email" required type="email" />
-                  <select className="border border-[#e2e8f0] p-3" name="capacity">
+                  <input className="border border-[#e2e8f0] p-3" id="water-filling-monoblock-email" name="email" placeholder="Business email" required type="email" />
+                  <input className="border border-[#e2e8f0] p-3" id="water-filling-monoblock-phone" name="phone" placeholder="Phone / WhatsApp" type="tel" autoComplete="tel" />
+                  <select className="border border-[#e2e8f0] p-3" id="water-filling-monoblock-capacity" name="capacity">
                     <option>2,000 - 4,000 BPH</option>
                     <option>4,000 - 6,000 BPH</option>
                     <option>6,000 - 8,000 BPH</option>

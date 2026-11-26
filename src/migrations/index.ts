@@ -5,6 +5,8 @@ import * as migration_20261028_051626_post_cover_image from './20261028_051626_p
 import * as migration_20261028_115156_tracking from './20261028_115156_tracking';
 import * as migration_20261119_014515_products from './20261119_014515_products';
 
+import * as migration_20261126_080000_inquiry_attribution from "./20261126_080000_inquiry_attribution";
+
 export const migrations = [
   {
     up: migration_20261027_144728_initial.up,
@@ -35,5 +37,10 @@ export const migrations = [
     up: migration_20261119_014515_products.up,
     down: migration_20261119_014515_products.down,
     name: '20261119_014515_products'
+  },
+  {
+    up: migration_20261126_080000_inquiry_attribution.up,
+    down: migration_20261126_080000_inquiry_attribution.down,
+    name: "20261126_080000_inquiry_attribution",
   },
 ];

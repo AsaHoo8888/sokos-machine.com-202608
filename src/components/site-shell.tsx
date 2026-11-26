@@ -195,27 +195,27 @@ export function SiteFooter() {
           <InquiryForm className="flex flex-col gap-3" source="footer">
             <input
               className="border border-[#e2e8f0] bg-[#f5f7fa] px-4 py-3 text-sm outline-none transition-colors placeholder:text-slate-400 focus:border-primary"
-              name="name"
+              id="footer-name" name="name"
               placeholder="YOUR NAME"
               required
               type="text"
             />
             <input
               className="border border-[#e2e8f0] bg-[#f5f7fa] px-4 py-3 text-sm outline-none transition-colors placeholder:text-slate-400 focus:border-primary"
-              name="email"
+              id="footer-email" name="email"
               placeholder="EMAIL ADDRESS"
               required
               type="email"
             />
             <input
               className="border border-[#e2e8f0] bg-[#f5f7fa] px-4 py-3 text-sm outline-none transition-colors placeholder:text-slate-400 focus:border-primary"
-              name="phone"
+              id="footer-phone" name="phone"
               placeholder="PHONE / WHATSAPP"
               type="tel"
             />
             <textarea
               className="min-h-24 resize-none border border-[#e2e8f0] bg-[#f5f7fa] px-4 py-3 text-sm outline-none transition-colors placeholder:text-slate-400 focus:border-primary"
-              name="message"
+              id="footer-message" name="message"
               placeholder="PROJECT REQUIREMENTS"
             />
             <button className="inline-flex items-center justify-center gap-2 bg-primary py-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-white shadow-md transition-colors hover:bg-primary/90">

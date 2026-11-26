@@ -90,15 +90,15 @@ export function ContactPhoneInput() {
         autoComplete="tel"
         className="contact-phone min-h-11 rounded-sm border border-slate-300 bg-white px-3 text-base font-normal text-[#07111f] focus-within:border-primary focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary"
         countrySelectComponent={PhoneCountrySelect}
-        countrySelectProps={{ "aria-label": "Phone country" }}
+        countrySelectProps={{ "aria-label": "Phone country", id: "contact-page-phone-country" }}
         defaultCountry={country}
         flags={flags}
-        id="contact-phone"
+        id="contact-page-phone"
         onChange={setValue}
         required
         value={value}
       />
-      <input name="phone" type="hidden" value={value || ""} />
+      <input id="contact-page-phone-value" name="phone" type="hidden" value={value || ""} />
     </div>
   );
 }
