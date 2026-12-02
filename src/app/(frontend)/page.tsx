@@ -327,17 +327,16 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="relative overflow-hidden">
+      <section>
         <Image
-          width={1654}
-          height={951}
+          width={1536}
+          height={864}
           sizes="100vw"
           priority
-          alt="Sokos beverage filling machine manufacturer turnkey production line"
+          alt="Sokos one-stop bottling line design and turnkey delivery, with a complete production line layout"
           className="block h-auto w-full"
-          src="/images/home/sokos-beverage-filling-machine-manufacturer-banner.jpg"
+          src="/images/home/sokos-turnkey-bottling-line-banner.png"
         />
-        <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-[#07111f]/90 to-transparent" />
       </section>
 
       <section className="bg-[#eef3f6] px-5 py-20 text-[#07111f] md:px-8 lg:py-28">
