@@ -354,8 +354,8 @@ export default function HomePage() {
             </p>
             <div className="mt-9 grid grid-cols-2 gap-4">
               {[
-                ["20+", "Years experience"],
-                ["30,000㎡", "Manufacturing space"],
+                ["25+", "Years experience"],
+                ["10,000㎡", "Manufacturing space"],
                 ["120+", "Team members"],
                 ["80+", "Export markets"],
               ].map(([value, label]) => (
